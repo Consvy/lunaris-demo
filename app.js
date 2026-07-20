@@ -109,9 +109,15 @@
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.target === target);
     });
+    if (target === 'sleep') {
+      document.getElementById('bgm').pause();
+      updateSleepMoon();
+    } else {
+      document.getElementById('sleep-audio').pause();
+      document.getElementById('bgm').play().catch(function(){});
+    }
     if (target === 'home') { updateHomeMoon(); renderCalendar(); renderRecordForm(); }
     if (target === 'share') renderFeed();
-    if (target === 'sleep') updateSleepMoon();
     if (target === 'profile') renderHistory();
   }
 
@@ -123,7 +129,15 @@
     document.getElementById('current-region').textContent = region;
     document.getElementById('home-date').textContent = formatDisplayDateFull(formatDate(today));
     const phase = getPhaseInfo(today);
-    document.getElementById('moon-visual').textContent = phase.emoji;
+    var moonFile = phase.name === '新月' ? 'xinyue' :
+                   phase.name === '蛾眉月' ? 'emeiyue' :
+                   phase.name === '上弦月' ? 'shangxianyue' :
+                   phase.name === '盈凸月' ? 'yingtuyue' + (phase.age < 11 ? '1' : '2') :
+                   phase.name === '满月' ? 'manyue' :
+                   phase.name === '亏凸月' ? 'kuituyue' :
+                   phase.name === '下弦月' ? 'xiaxianyue' :
+                   phase.name === '残月' ? 'canyue' : 'manyue';
+    document.getElementById('moon-visual').src = 'images/moons/' + moonFile + '.png';
     document.getElementById('moon-phase-name').textContent = phase.name;
     document.getElementById('moon-phase-desc').textContent = phase.desc;
     document.getElementById('moon-illumination').textContent = TEXTS.illumination + ' ' + phase.illumination + '%';
@@ -264,6 +278,62 @@
   const shareUploadLabel = document.getElementById('share-upload-label');
   let uploadedImageBase64 = '';
 
+  var cityCoords = {
+    '北京': new qq.maps.LatLng(39.9, 116.4),
+    '上海': new qq.maps.LatLng(31.2, 121.5),
+    '广州': new qq.maps.LatLng(23.1, 113.3),
+    '成都': new qq.maps.LatLng(30.6, 104.1),
+    '杭州': new qq.maps.LatLng(30.3, 120.2),
+    '深圳': new qq.maps.LatLng(22.5, 114.1),
+    '香港': new qq.maps.LatLng(22.3, 114.2),
+    '台北': new qq.maps.LatLng(25.0, 121.5),
+    '东京': new qq.maps.LatLng(35.7, 139.7),
+    '纽约': new qq.maps.LatLng(40.7, -74.0),
+    '伦敦': new qq.maps.LatLng(51.5, -0.1),
+    '巴黎': new qq.maps.LatLng(48.9, 2.3),
+    '悉尼': new qq.maps.LatLng(-33.9, 151.2)
+  };
+
+  var shareMap = null;
+  var shareMarkers = [];
+
+  function initMap() {
+    if (shareMap) return;
+    if (typeof qq === 'undefined' || !qq.maps) return;
+    var el = document.getElementById('share-map');
+    if (!el || el.offsetWidth === 0) return;
+    shareMap = new qq.maps.Map(el, {
+      center: new qq.maps.LatLng(30, 110),
+      zoom: 3,
+      disableDefaultUI: true,
+      zoomControl: false
+    });
+  }
+
+  function renderMapMarkers() {
+    initMap();
+    if (!shareMap) {
+      setTimeout(renderMapMarkers, 500);
+      return;
+    }
+    shareMarkers.forEach(function(m) { m.setMap(null); });
+    shareMarkers = [];
+    var posts = getPosts();
+    var shown = {};
+    posts.forEach(function(post) {
+      if (shown[post.city]) return;
+      shown[post.city] = true;
+      var coord = cityCoords[post.city];
+      if (!coord) return;
+      var marker = new qq.maps.Marker({
+        position: coord,
+        map: shareMap,
+        title: post.city
+      });
+      shareMarkers.push(marker);
+    });
+  }
+
   shareImage.addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -304,6 +374,7 @@
       card.innerHTML = html;
       feed.appendChild(card);
     });
+    renderMapMarkers();
   }
 
   document.getElementById('btn-publish').addEventListener('click', () => {
@@ -331,13 +402,25 @@
     const today = new Date();
     const phase = getPhaseInfo(today);
     const audioInfo = AUDIO_MAP[phase.name] || AUDIO_MAP['新月'];
-    document.getElementById('sleep-moon').textContent = phase.emoji;
+    var moonFile = phase.name === '新月' ? 'xinyue' :
+                   phase.name === '蛾眉月' ? 'emeiyue' :
+                   phase.name === '上弦月' ? 'shangxianyue' :
+                   phase.name === '盈凸月' ? 'yingtuyue' + (phase.age < 11 ? '1' : '2') :
+                   phase.name === '满月' ? 'manyue' :
+                   phase.name === '亏凸月' ? 'kuituyue' :
+                   phase.name === '下弦月' ? 'xiaxianyue' :
+                   phase.name === '残月' ? 'canyue' : 'manyue';
+    document.getElementById('sleep-moon').src = 'images/moons/' + moonFile + '.png';
     document.getElementById('sleep-phase-name').textContent = phase.name;
     document.getElementById('sleep-audio-name').textContent = TEXTS.sleepAudioPrefix + audioInfo.name;
     document.getElementById('sleep-phase-text').textContent = audioInfo.text;
     const audio = document.getElementById('sleep-audio');
     audio.src = audioInfo.file;
     audio.load();
+    var soundType = audioInfo.file.replace('.mp3','');
+    document.querySelectorAll('.sleep-sound-btn').forEach(function(b) {
+      b.classList.toggle('active', b.dataset.sound === soundType);
+    });
   }
 
   const audio = document.getElementById('sleep-audio');
@@ -380,6 +463,30 @@
   });
   document.getElementById('btn-pause').addEventListener('click', () => { audio.pause(); pauseTimer(); });
   document.querySelectorAll('.timer-btn').forEach(btn => { btn.addEventListener('click', () => setTimer(parseInt(btn.dataset.min))); });
+
+  // --- Sound selection ---
+  var soundMap = {
+    ocean: { file: 'ocean.mp3', name: '海浪月光' },
+    forest: { file: 'forest.mp3', name: '林间潺潺' },
+    rain: { file: 'rain.mp3', name: '窗边雨夜' },
+    fire: { file: 'fire.mp3', name: '月下篝火' }
+  };
+  document.querySelectorAll('.sleep-sound-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var sound = this.dataset.sound;
+      var info = soundMap[sound];
+      if (!info) return;
+      document.querySelectorAll('.sleep-sound-btn').forEach(function(b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      var wasPlaying = !audio.paused;
+      audio.src = info.file;
+      audio.load();
+      document.getElementById('sleep-audio-name').textContent = '今夜推荐：' + info.name;
+      if (wasPlaying) {
+        audio.play().catch(function(){});
+      }
+    });
+  });
 
   // --- Profile page ---
   function renderHistory() {
@@ -547,6 +654,7 @@
     localStorage.setItem(STORAGE_KEYS.visited, 'true');
     document.getElementById('page-guide').classList.add('hidden');
     document.getElementById('bottom-nav').classList.add('visible');
+    document.getElementById('bgm').play().catch(function(){});
     showPage('home');
   });
 
@@ -555,11 +663,12 @@
     initializeDemoData();
     renderShareCityOptions();
     setTimer(15);
-    const visited = localStorage.getItem(STORAGE_KEYS.visited);
-    if (visited) {
-      document.getElementById('page-guide').classList.add('hidden');
-      document.getElementById('bottom-nav').classList.add('visible');
-      showPage('home');
-    }
+    // 强制显示引导页（调试用，恢复时取消注释下面3行）
+    // const visited = localStorage.getItem(STORAGE_KEYS.visited);
+    // if (visited) {
+    //   document.getElementById('page-guide').classList.add('hidden');
+    //   document.getElementById('bottom-nav').classList.add('visible');
+    //   showPage('home');
+    // }
   });
 })();

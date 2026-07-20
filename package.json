@@ -1,0 +1,26 @@
+{
+  "name": "lunaris",
+  "version": "1.0.0",
+  "description": "> 记录心情、月亮与经期，通过月相与 AI 回望理解自己。",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "npx tailwindcss -i ./styles.css -o ./dist/styles.css",
+    "watch": "tailwindcss -i ./styles.css -o ./dist/styles.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Consvy/lunaris-demo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Consvy/lunaris-demo/issues"
+  },
+  "homepage": "https://github.com/Consvy/lunaris-demo#readme",
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

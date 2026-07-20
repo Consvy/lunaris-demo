@@ -209,9 +209,11 @@ window.LunarisData = (function() {
   function getDemoPosts() {
     const today = new Date();
     return [
-      { id: 'demo-1', image: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23151B33%22 width=%22300%22 height=%22200%22/%3E%3Ccircle cx=%22150%22 cy=%22100%22 r=%2240%22 fill=%22%23E2E2E2%22/%3E%3C/svg%3E', city: '上海', time: formatDate(offsetDate(today, -2)), text: '外滩的月亮像一枚银币。', isDemo: true },
-      { id: 'demo-2', image: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22%3E%3Crect fill=%22%23151B33%22 width=%22300%22 height=%22200%22/%3E%3Ccircle cx=%22150%22 cy=%22100%22 r=%2240%22 fill=%22%23E2E2E2%22/%3E%3C/svg%3E', city: '北京', time: formatDate(offsetDate(today, -4)), text: '胡同里的月光很温柔。', isDemo: true },
-      { id: 'demo-3', image: '', city: '东京', time: formatDate(offsetDate(today, -6)), text: '深夜的月亮照亮了回家的路。', isDemo: true }
+      { id: 'demo-1', image: 'images/feed/feed-1.jpg', city: '上海', time: formatDate(offsetDate(today, -2)), text: '外滩的月亮像一枚银币。', isDemo: true },
+      { id: 'demo-2', image: 'images/feed/feed-2.jpg', city: '北京', time: formatDate(offsetDate(today, -4)), text: '胡同里的月光很温柔。', isDemo: true },
+      { id: 'demo-3', image: 'images/feed/feed-3.jpg', city: '东京', time: formatDate(offsetDate(today, -6)), text: '深夜的月亮照亮了回家的路。', isDemo: true },
+      { id: 'demo-4', image: 'images/feed/feed-4.jpg', city: '巴黎', time: formatDate(offsetDate(today, -8)), text: '塞纳河畔，月光洒在石板路上。', isDemo: true },
+      { id: 'demo-5', image: 'images/feed/feed-5.jpg', city: '纽约', time: formatDate(offsetDate(today, -10)), text: '摩天楼间的满月，像城市的夜灯。', isDemo: true }
     ];
   }
 
