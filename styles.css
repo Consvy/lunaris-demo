@@ -1,0 +1,878 @@
+/* TEAMMATE: AI 可以修改此文件调整所有样式和语义类名对应的 Tailwind 工具类 */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  /* 基础布局 */
+  .app-body {
+    @apply antialiased overflow-x-hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+  }
+
+  .page {
+    @apply hidden min-h-screen pb-32;
+    padding-top: env(safe-area-inset-top);
+  }
+  .page.active {
+    @apply block;
+  }
+  .page-content {
+    @apply px-5 pt-6;
+  }
+  .page-header {
+    @apply flex items-center justify-between mb-5;
+  }
+  .page-header-text {
+    @apply flex flex-col;
+  }
+  .page-header-label {
+    @apply text-xs font-medium uppercase tracking-wider mb-0.5;
+    color: var(--color-brand-primary);
+  }
+  .page-header-title {
+    @apply text-2xl font-semibold;
+  }
+  .page-title {
+    @apply text-2xl font-semibold;
+  }
+  .page-subtitle {
+    @apply text-sm;
+    color: var(--color-text-secondary);
+  }
+  .section-title {
+    @apply text-sm font-semibold uppercase tracking-wide mb-3 px-1;
+    color: var(--color-text-secondary);
+  }
+
+  /* 品牌引导页 */
+  .page-guide {
+    @apply fixed inset-0 z-50 flex flex-col items-center justify-center text-white p-6;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: linear-gradient(to bottom, var(--color-indigo-950), var(--color-violet-900), var(--color-zinc-900));
+  }
+  .guide-stars {
+    @apply absolute inset-0 opacity-60;
+  }
+  .guide-star {
+    @apply absolute w-1 h-1 rounded-full bg-white animate-pulse;
+  }
+  .guide-star-delay-1 { animation-delay: 0.7s; top: 28%; left: 76%; }
+  .guide-star-delay-2 { animation-delay: 1.2s; top: 12%; left: 52%; @apply w-1.5 h-1.5; }
+  .guide-star-delay-3 { animation-delay: 1.8s; top: 38%; left: 15%; }
+  .guide-star-delay-4 { animation-delay: 2.4s; top: 45%; left: 82%; }
+  .guide-star-delay-5 { animation-delay: 3s; top: 8%; left: 38%; }
+  .guide-moon-wrap {
+    @apply relative mb-10 z-10;
+  }
+ .guide-moon {
+   @apply w-32 h-32 rounded-full flex items-center justify-center;
+   background: linear-gradient(to bottom right, var(--color-surface-tertiary), var(--color-surface-tertiary));
+   box-shadow: 0 0 80px rgba(255, 255, 255, 0.45);
+    animation: float 5s ease-in-out infinite;
+  }
+  .guide-moon-icon {
+    @apply w-20 h-20;
+    fill: var(--color-indigo-900);
+  }
+  .guide-moon-glow {
+    @apply absolute -inset-4 rounded-full blur-2xl;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  .guide-title {
+    @apply text-4xl font-semibold tracking-tight mb-2 z-10;
+  }
+  .guide-tagline {
+    @apply text-lg mb-10 text-center z-10;
+    color: var(--color-indigo-200);
+  }
+  .btn-enter {
+    @apply z-10 w-full max-w-xs font-semibold rounded-2xl py-4 shadow-lg transition-transform active:scale-95;
+    background-color: var(--color-surface);
+    color: var(--color-indigo-900);
+  }
+  .guide-waves {
+    @apply absolute bottom-0 left-0 right-0 h-44 overflow-hidden;
+  }
+  .guide-wave {
+    @apply absolute bottom-0 left-0 w-[200%] rounded-[100%];
+    animation: wave 10s linear infinite;
+    height: 5rem;
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+  .guide-wave-delay {
+    animation-delay: -3s;
+    height: 7rem;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  /* 主页 - 月亮卡片 */
+  .moon-card {
+    @apply rounded-3xl p-6 shadow-2xl mb-6 relative overflow-hidden;
+    background: linear-gradient(to bottom, var(--color-indigo-900), var(--color-violet-900), var(--color-zinc-900));
+  }
+  .moon-card-glow {
+    @apply absolute inset-0 opacity-30;
+    background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.25), transparent 60%);
+  }
+  .moon-card-content {
+    @apply relative z-10 flex flex-col items-center;
+  }
+  .moon-visual {
+    @apply text-8xl mb-3;
+    filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.5));
+  }
+  .moon-name {
+    @apply text-xl font-semibold mb-1;
+    color: var(--color-text-inverse);
+  }
+  .moon-desc {
+    @apply text-sm text-center mb-4;
+    color: var(--color-indigo-200);
+  }
+  .moon-times {
+    @apply w-full grid grid-cols-2 gap-3 text-center;
+  }
+  .moon-time-box {
+    @apply rounded-2xl p-3;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+  }
+  .moon-time-label {
+    @apply text-xs mb-1;
+    color: var(--color-indigo-200);
+  }
+  .moon-time-value {
+    @apply text-lg font-semibold;
+  }
+  .moon-illumination {
+    @apply text-xs mt-3;
+    color: var(--color-indigo-300);
+  }
+
+  /* 一轮心绪入口卡片 */
+  .ai-card {
+    @apply w-full mb-6 rounded-2xl p-4 text-left shadow-lg transition-transform active:scale-[0.98];
+    background: linear-gradient(to right, var(--color-brand-primary), var(--color-indigo-700));
+    color: var(--color-text-inverse);
+  }
+  .ai-card-content {
+    @apply flex items-center justify-between;
+  }
+  .ai-card-label {
+    @apply text-xs opacity-80 mb-1;
+  }
+  .ai-card-title {
+    @apply text-lg font-semibold;
+  }
+  .ai-card-icon {
+    @apply text-2xl;
+  }
+
+  /* 情绪日历 */
+  .calendar-card {
+    @apply rounded-3xl shadow-sm p-4 mb-6;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+  .calendar-header {
+    @apply flex items-center justify-between mb-4;
+  }
+  .calendar-title {
+    @apply font-semibold;
+  }
+  .calendar-nav {
+    @apply flex gap-2;
+  }
+  .calendar-nav-btn {
+    @apply w-8 h-8 rounded-full flex items-center justify-center transition-colors;
+    background-color: var(--color-surface-secondary);
+    color: var(--color-text-secondary);
+  }
+  .calendar-nav-btn:active {
+    background-color: var(--color-surface-tertiary);
+  }
+  .calendar-weekdays {
+    @apply grid grid-cols-7 text-center text-xs mb-2;
+    color: var(--color-text-tertiary);
+  }
+  .calendar-grid {
+    @apply grid grid-cols-7 gap-1.5;
+  }
+  .calendar-day {
+    @apply relative aspect-square rounded-2xl flex flex-col items-center justify-center text-sm font-medium transition-colors;
+    color: var(--color-text-primary);
+  }
+  .calendar-day:hover {
+    background-color: var(--color-surface-secondary);
+  }
+  .calendar-day.selected {
+    background-color: var(--color-brand-primary);
+    color: var(--color-text-inverse);
+  }
+ .calendar-day.today {
+   @apply ring-2;
+   --tw-ring-color: var(--color-brand-primary-light);
+ }
+  .calendar-day-mood {
+    @apply absolute top-0.5 right-0.5 text-[10px];
+  }
+  .calendar-day-dot {
+    @apply absolute bottom-1 w-1.5 h-1.5 rounded-full;
+  }
+  .calendar-day-period {
+    @apply absolute top-0.5 left-0.5 w-1.5 h-1.5 rounded-full;
+    background-color: var(--color-rose);
+  }
+
+  /* 当天记录 */
+  .record-card {
+    @apply rounded-3xl shadow-sm p-4 mb-6;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+  .record-header {
+    @apply flex items-center justify-between mb-4;
+  }
+  .record-title {
+    @apply font-semibold;
+  }
+ .record-demo-tag {
+   @apply hidden text-xs px-2 py-1 rounded-full;
+   background-color: var(--color-surface-secondary);
+   color: var(--color-text-tertiary);
+ }
+ .record-demo-tag.visible {
+   @apply block;
+ }
+  .record-form {
+    @apply space-y-4;
+  }
+  .mood-grid {
+    @apply grid grid-cols-3 gap-2;
+  }
+  .mood-option {
+    @apply cursor-pointer;
+  }
+  .mood-option-input {
+    @apply sr-only;
+  }
+  .mood-option-inner {
+    @apply rounded-2xl border-2 p-2 text-center transition-all;
+    border-color: transparent;
+    background-color: var(--color-surface-secondary);
+  }
+  .mood-option-input:checked + .mood-option-inner {
+    border-color: var(--color-brand-primary);
+    background-color: var(--color-brand-fade);
+  }
+  .mood-emoji {
+    @apply text-2xl mb-1;
+  }
+  .mood-label {
+    @apply text-xs font-medium;
+    color: var(--color-text-secondary);
+  }
+  .text-input {
+    @apply w-full rounded-2xl p-3 text-sm resize-none focus:outline-none;
+    background-color: var(--color-surface-secondary);
+    border: 1px solid var(--color-border-strong);
+  }
+  .text-input:focus {
+    @apply ring-2;
+    --tw-ring-color: var(--color-brand-primary-light);
+  }
+  .checkbox-label {
+    @apply flex items-center gap-2 cursor-pointer;
+  }
+  .checkbox {
+    @apply w-5 h-5 rounded focus:ring-2;
+    border-color: var(--color-border-strong);
+    accent-color: var(--color-brand-primary);
+  }
+  .checkbox-text {
+    @apply text-sm;
+    color: var(--color-text-secondary);
+  }
+  .record-actions {
+    @apply flex gap-2;
+  }
+  .btn-save {
+    @apply flex-1 rounded-2xl font-medium py-3 shadow-md transition-colors;
+    background-color: var(--color-brand-primary);
+    color: var(--color-text-inverse);
+  }
+  .btn-save:active {
+    background-color: var(--color-brand-primary-dark);
+  }
+  .btn-delete {
+    @apply hidden flex-1 rounded-2xl font-medium py-3 transition-colors;
+    background-color: var(--color-danger-fade);
+    color: var(--color-danger);
+  }
+  .btn-delete.visible {
+    @apply flex;
+  }
+  .btn-delete:active {
+    background-color: var(--color-danger-active);
+  }
+  .error-text {
+    @apply text-xs;
+    color: var(--color-danger);
+  }
+
+  /* 地区选择弹窗 */
+  .modal-overlay {
+    @apply fixed inset-0 z-[60] hidden items-end;
+    background-color: rgba(24, 24, 27, 0.5);
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.active {
+    @apply flex;
+  }
+  .modal-panel {
+    @apply rounded-t-[2rem] p-6 w-full mx-auto;
+    background-color: var(--color-surface);
+    max-width: 28rem;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+  .modal-handle {
+    @apply w-12 h-1.5 rounded-full mx-auto mb-5;
+    background-color: var(--color-surface-tertiary);
+  }
+  .modal-title {
+    @apply text-xl font-semibold mb-4;
+  }
+  .modal-list {
+    @apply space-y-2;
+  }
+  .modal-list-item {
+    @apply w-full text-left px-4 py-3 rounded-2xl transition-colors;
+    background-color: var(--color-surface-secondary);
+    color: var(--color-text-secondary);
+  }
+ .modal-list-item.active {
+   background-color: var(--color-brand-fade);
+   color: var(--color-brand-primary);
+ }
+ .modal-list-check {
+   @apply float-right;
+ }
+  .modal-list-item:active {
+    background-color: var(--color-surface-tertiary);
+  }
+  .modal-cancel-btn {
+    @apply w-full mt-4 rounded-2xl font-medium py-3.5 transition-colors;
+    background-color: var(--color-surface-secondary);
+    color: var(--color-text-secondary);
+  }
+  .modal-cancel-btn:active {
+    background-color: var(--color-surface-tertiary);
+  }
+
+  /* 分享页 */
+  .share-form {
+    @apply rounded-3xl shadow-sm p-4 mb-6;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+  .upload-area {
+    @apply block w-full border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-colors mb-4;
+    border-color: var(--color-border-strong);
+  }
+  .upload-area:active {
+    background-color: var(--color-surface-secondary);
+  }
+  .upload-input {
+    @apply hidden;
+  }
+  .upload-preview {
+    @apply hidden mb-3;
+  }
+  .upload-preview.visible {
+    @apply block;
+  }
+  .upload-preview-img {
+    @apply w-full h-40 object-cover rounded-xl mx-auto;
+  }
+  .upload-label {
+    @apply text-sm font-medium;
+    color: var(--color-text-secondary);
+  }
+  .share-fields {
+    @apply space-y-3 mb-3;
+  }
+  .share-select,
+  .share-date {
+    @apply w-full rounded-2xl p-3 text-sm focus:outline-none;
+    background-color: var(--color-surface-secondary);
+    border: 1px solid var(--color-border-strong);
+  }
+  .share-select:focus,
+  .share-date:focus {
+    @apply ring-2;
+    --tw-ring-color: var(--color-brand-primary-light);
+  }
+  .share-textarea {
+    @apply w-full rounded-2xl p-3 text-sm resize-none focus:outline-none;
+    background-color: var(--color-surface-secondary);
+    border: 1px solid var(--color-border-strong);
+  }
+  .share-textarea:focus {
+    @apply ring-2;
+    --tw-ring-color: var(--color-brand-primary-light);
+  }
+  .share-error {
+    @apply hidden text-xs mb-3;
+    color: var(--color-danger);
+  }
+  .share-error.visible {
+    @apply block;
+  }
+  .btn-publish {
+    @apply w-full rounded-2xl font-medium py-3.5 shadow-md transition-colors;
+    background-color: var(--color-brand-primary);
+    color: var(--color-text-inverse);
+  }
+  .btn-publish:active {
+    background-color: var(--color-brand-primary-dark);
+  }
+  .feed {
+    @apply space-y-4;
+  }
+  .feed-card {
+    @apply rounded-3xl shadow-sm p-4;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+  .feed-image {
+    @apply w-full h-48 object-cover rounded-2xl mb-3;
+  }
+  .feed-tags {
+    @apply flex items-center gap-2 mb-2;
+  }
+  .feed-tag {
+    @apply text-xs font-medium px-2 py-1 rounded-full;
+    background-color: var(--color-brand-fade);
+    color: var(--color-brand-primary);
+  }
+  .feed-demo-tag {
+    @apply text-xs;
+    color: var(--color-text-tertiary);
+  }
+  .feed-text {
+    @apply text-sm leading-relaxed mb-2;
+  }
+  .feed-meta {
+    @apply text-xs;
+    color: var(--color-text-tertiary);
+  }
+
+  /* 助眠页 */
+  .sleep-card {
+    @apply rounded-[2rem] p-6 shadow-2xl mb-6 flex flex-col items-center justify-center relative overflow-hidden flex-1 min-h-[380px];
+    background: linear-gradient(to bottom, var(--color-indigo-900), var(--color-violet-900));
+  }
+  .sleep-card-glow {
+    @apply absolute inset-0 opacity-20;
+    background: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.25), transparent 60%);
+  }
+  .sleep-card-waves {
+    @apply absolute bottom-0 left-0 right-0 h-32 overflow-hidden;
+  }
+  .sleep-wave {
+    @apply absolute bottom-0 left-0 w-[200%] rounded-[100%];
+    animation: wave 10s linear infinite;
+    height: 4rem;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  .sleep-wave-delay {
+    animation-delay: -2s;
+    height: 5rem;
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+  .sleep-moon {
+    @apply text-6xl mb-4 relative z-10;
+  }
+  .sleep-phase-name {
+    @apply text-lg font-medium mb-1 relative z-10;
+    color: var(--color-text-inverse);
+  }
+  .sleep-audio-name {
+    @apply text-sm relative z-10;
+    color: var(--color-indigo-200);
+  }
+  .sleep-text {
+    @apply text-sm text-center max-w-xs mb-6 relative z-10;
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .sleep-audio {
+    @apply relative z-10;
+  }
+  .timer-panel {
+    @apply relative z-10 w-full max-w-xs rounded-2xl p-4 mb-6;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+  }
+  .timer-labels {
+    @apply flex justify-between text-xs mb-2;
+    color: var(--color-indigo-200);
+  }
+  .timer-progress {
+    @apply w-full h-1.5 rounded-full overflow-hidden;
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+  .timer-bar {
+    @apply h-full rounded-full transition-all duration-1000;
+    background-color: rgba(255, 255, 255, 0.8);
+  }
+  .timer-controls {
+    @apply flex gap-3 relative z-10 mb-6;
+  }
+  .play-btn {
+    @apply w-14 h-14 rounded-full flex items-center justify-center text-lg shadow-lg transition-transform active:scale-95;
+    background-color: var(--color-surface);
+    color: var(--color-indigo-900);
+  }
+  .pause-btn {
+    @apply w-14 h-14 rounded-full flex items-center justify-center text-lg shadow-lg transition-transform active:scale-95;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: var(--color-text-inverse);
+  }
+  .timer-options {
+    @apply flex gap-2 relative z-10;
+  }
+  .timer-btn {
+    @apply px-4 py-2 rounded-full text-sm transition-colors;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-text-inverse);
+  }
+  .timer-btn:active {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+  .timer-btn.active {
+    background-color: var(--color-surface);
+    color: var(--color-indigo-900);
+    font-weight: 500;
+  }
+
+  /* 我的页 */
+  .profile-count {
+    @apply text-sm;
+    color: var(--color-text-secondary);
+  }
+  .profile-ai-card {
+    @apply w-full text-left rounded-3xl p-5 shadow-lg mb-6 transition-transform active:scale-[0.98];
+    background: linear-gradient(to right, var(--color-brand-primary), var(--color-indigo-700));
+    color: var(--color-text-inverse);
+  }
+  .profile-ai-header {
+    @apply flex items-center justify-between mb-2;
+  }
+  .profile-ai-status {
+    @apply text-sm font-medium opacity-90;
+  }
+  .profile-ai-icon {
+    @apply text-xl;
+  }
+  .profile-ai-title {
+    @apply text-lg font-semibold mb-1;
+  }
+  .profile-ai-hint {
+    @apply text-sm opacity-90;
+  }
+  .empty-state {
+    @apply hidden rounded-3xl shadow-sm p-8 text-center mb-6;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+  .empty-state.visible {
+    @apply block;
+  }
+  .empty-state-text {
+    @apply mb-4;
+    color: var(--color-text-tertiary);
+  }
+  .btn-go-record {
+    @apply px-6 py-3 rounded-2xl text-sm font-medium transition-colors;
+    background-color: var(--color-brand-primary);
+    color: var(--color-text-inverse);
+  }
+  .btn-go-record:active {
+    background-color: var(--color-brand-primary-dark);
+  }
+  .history-list {
+    @apply space-y-3 mb-6;
+  }
+ .history-item {
+   @apply w-full text-left rounded-2xl p-4 border transition-colors;
+   background-color: var(--color-surface);
+   border-color: var(--color-border);
+ }
+ .history-item-header {
+   @apply flex items-center justify-between mb-1;
+ }
+  .history-item:active {
+    background-color: var(--color-surface-secondary);
+  }
+  .history-date {
+    @apply font-medium;
+  }
+  .history-mood {
+    @apply text-lg;
+  }
+  .history-text {
+    @apply text-sm truncate mb-1;
+    color: var(--color-text-secondary);
+  }
+  .history-tags {
+    @apply flex gap-2;
+  }
+  .history-tag {
+    @apply text-xs px-2 py-0.5 rounded-full;
+    background-color: var(--color-rose-fade);
+    color: var(--color-rose);
+  }
+  .btn-reset {
+    @apply w-full rounded-2xl font-medium py-3.5 transition-colors;
+    background-color: var(--color-danger-fade);
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger-border);
+  }
+  .btn-reset:active {
+    background-color: var(--color-danger-active);
+  }
+
+  /* 一轮心绪页 */
+  .ai-review-page {
+    @apply fixed inset-0 z-[70] hidden overflow-y-auto;
+    background-color: var(--color-background);
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .ai-review-page.active {
+    @apply block;
+  }
+  .ai-review-content {
+    @apply px-5 pt-6 pb-32 mx-auto;
+    max-width: 28rem;
+  }
+  .ai-review-header {
+    @apply flex items-center gap-3 mb-6;
+  }
+  .ai-close-btn {
+    @apply w-10 h-10 rounded-full flex items-center justify-center transition-colors;
+    background-color: var(--color-surface-secondary);
+    color: var(--color-text-secondary);
+  }
+  .ai-close-btn:active {
+    background-color: var(--color-surface-tertiary);
+  }
+  .ai-review-title {
+    @apply text-xl font-semibold;
+  }
+  .ai-demo-banner {
+    @apply hidden rounded-2xl p-4 mb-5;
+    background-color: var(--color-amber-fade);
+    border: 1px solid var(--color-amber-border);
+  }
+  .ai-demo-banner.visible {
+    @apply block;
+  }
+  .ai-demo-banner-text {
+    @apply text-sm;
+    color: var(--color-amber);
+  }
+  .ai-cycle-card {
+    @apply rounded-3xl p-6 shadow-lg mb-5;
+    background: linear-gradient(to bottom right, var(--color-brand-primary), var(--color-indigo-700));
+    color: var(--color-text-inverse);
+  }
+  .ai-cycle-label {
+    @apply text-xs opacity-80 mb-2;
+  }
+  .ai-cycle-title {
+    @apply text-xl font-semibold mb-2;
+  }
+  .ai-cycle-summary {
+    @apply text-sm opacity-90 leading-relaxed;
+  }
+  .ai-summary-card,
+  .ai-trajectory-card,
+  .ai-themes-card,
+  .ai-period-card,
+  .ai-reflection-card,
+  .ai-questions-card {
+    @apply rounded-3xl shadow-sm p-5 mb-5;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+  .ai-summary-title {
+    @apply text-sm font-semibold uppercase tracking-wide mb-3;
+    color: var(--color-text-secondary);
+  }
+  .ai-stats-grid {
+    @apply grid grid-cols-2 gap-4;
+  }
+  .ai-stat {
+    @apply rounded-2xl p-4;
+    background-color: var(--color-surface-secondary);
+  }
+  .ai-stat-label {
+    @apply text-xs mb-1;
+    color: var(--color-text-secondary);
+  }
+  .ai-stat-value {
+    @apply text-2xl font-semibold;
+  }
+  .ai-trajectory {
+    @apply space-y-3;
+  }
+  .ai-trajectory-item {
+    @apply flex items-center gap-3 p-3 rounded-2xl;
+    background-color: var(--color-surface-secondary);
+  }
+  .ai-trajectory-moon {
+    @apply text-2xl;
+  }
+  .ai-trajectory-content {
+    @apply flex-1 min-w-0;
+  }
+  .ai-trajectory-header {
+    @apply flex items-center justify-between mb-0.5;
+  }
+  .ai-trajectory-title {
+    @apply text-sm font-medium;
+  }
+  .ai-trajectory-tag {
+    @apply text-xs px-1.5 py-0.5 rounded-full;
+    background-color: var(--color-rose-fade);
+    color: var(--color-rose);
+  }
+  .ai-trajectory-mood {
+    @apply text-xs mb-0.5;
+    color: var(--color-text-secondary);
+  }
+  .ai-trajectory-text {
+    @apply text-xs truncate;
+    color: var(--color-text-tertiary);
+  }
+  .ai-themes {
+    @apply flex flex-wrap gap-2;
+  }
+  .ai-theme {
+    @apply px-3 py-1.5 rounded-full text-sm font-medium;
+    background-color: var(--color-brand-fade);
+    color: var(--color-brand-primary);
+  }
+  .ai-period-list {
+    @apply space-y-2;
+  }
+  .ai-period-item {
+    @apply p-3 rounded-2xl;
+    background-color: var(--color-surface-secondary);
+  }
+  .ai-period-date {
+    @apply text-sm font-medium mb-0.5;
+  }
+  .ai-period-text {
+    @apply text-xs;
+    color: var(--color-text-tertiary);
+  }
+  .ai-reflection-text {
+    @apply text-sm leading-relaxed;
+    color: var(--color-text-primary);
+  }
+  .ai-questions {
+    @apply space-y-3;
+  }
+  .ai-question {
+    @apply p-4 rounded-2xl;
+    background-color: var(--color-surface-secondary);
+  }
+  .ai-question-title {
+    @apply text-sm font-medium mb-1;
+    color: var(--color-text-secondary);
+  }
+  .ai-question-hint {
+    @apply text-xs;
+    color: var(--color-text-tertiary);
+  }
+  .ai-disclaimer {
+    @apply rounded-2xl p-4 mb-6;
+    background-color: var(--color-surface-secondary);
+  }
+  .ai-disclaimer-text {
+    @apply text-xs leading-relaxed;
+    color: var(--color-text-tertiary);
+  }
+
+
+  /* Mood color utilities */
+  .bg-mood-happy { background-color: var(--color-mood-happy); }
+  .bg-mood-calm { background-color: var(--color-mood-calm); }
+  .bg-mood-sad { background-color: var(--color-mood-sad); }
+  .bg-mood-anxious { background-color: var(--color-mood-anxious); }
+  .bg-mood-tired { background-color: var(--color-mood-tired); }
+  .bg-mood-love { background-color: var(--color-mood-love); }
+  .calendar-day.selected .calendar-day-dot {
+    background-color: var(--color-text-inverse) !important;
+  }
+    /* 底部导航 */
+  .bottom-nav {
+    @apply fixed bottom-0 left-0 right-0 z-40 hidden;
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--color-border);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bottom-nav.visible {
+    @apply block;
+  }
+  .nav-inner {
+    @apply max-w-md mx-auto grid grid-cols-4;
+  }
+  .nav-btn {
+    @apply flex flex-col items-center gap-1 py-2;
+    color: var(--color-text-tertiary);
+  }
+  .nav-btn.active {
+    color: var(--color-brand-primary);
+  }
+  .nav-icon {
+    @apply text-xl;
+  }
+  .nav-label {
+    @apply text-[10px] font-medium;
+  }
+
+  /* 共享组件 */
+  .region-badge {
+    @apply flex items-center gap-1 px-3 py-1.5 rounded-full text-sm transition-colors;
+    background-color: var(--color-surface-secondary);
+    color: var(--color-text-secondary);
+  }
+  .region-badge:active {
+    background-color: var(--color-surface-tertiary);
+  }
+  .region-badge-arrow {
+    @apply text-xs;
+  }
+}
+
+@layer utilities {
+  .hidden { display: none; }
+}
+
+@keyframes wave {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
